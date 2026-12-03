@@ -34,6 +34,14 @@
       "assets": []
     },
     {
+      "source": "ace-combat-8.md",
+      "route": "/blog/ace-combat-8",
+      "sourceHash": "7102b86657e429b96915c4be429867fd7fe8828194114468f6164394a10e2f26",
+      "assets": [
+        "public/images/blog/ace-combat-8/banner.jpeg"
+      ]
+    },
+    {
       "source": "concurrency.md",
       "route": "/blog/concurrency",
       "sourceHash": "e5684fed5113d58d2d79d3a47ed8b5cf5d1e4ceea4c259d89b9087e07918b34b",
@@ -117,6 +125,7 @@
     "content/blog/2026q1-insights.md": "3fd8b5818e81e41dd9e7159838dd78b868f6af2b36fd53b770e7500d4486a765",
     "content/blog/Leetcode Contest/leetcode-biweekly-191.md": "2685681991f898382dfe6c1d8057d34d8f37373a583b97922494bb4e8dd51c36",
     "content/blog/Leetcode Contest/leetcode-weekly-591.md": "76abd02af67beaa60e5ac171f855e6a2f0b5c9b249f98010be230984d544cb1d",
+    "content/blog/ace-combat-8.md": "7102b86657e429b96915c4be429867fd7fe8828194114468f6164394a10e2f26",
     "content/blog/concurrency.md": "e5684fed5113d58d2d79d3a47ed8b5cf5d1e4ceea4c259d89b9087e07918b34b",
     "content/blog/decrease-coding-agent-illusion.md": "ab61b62e2bce6060df3d69dcc3b0a29e7ef7ff906efde90ca4df093e3f760385",
     "content/blog/internal-signoz.md": "d13238314ddfa0bb2e6b37e646ffbec6f9f5e37b98ca23638b2e373e90c8185a",
@@ -124,6 +133,7 @@
     "content/blog/strands-agents-tool-executor.md": "8abea9c19826da829b74f4565386ef1593b1b09e6eccb63dc0827ff56d7c64ab",
     "content/blog/uv-and-ruff.md": "5a6adc0cb5664367570bfa70e5b0d4783db8617e9a59c1e8bcf7d25c5232bea9",
     "public/images/blog/20260304-troublemaker/banner.png": "771cf9fe31d64da44d15c16b12bf35e26a349aa2271e9550d9f85d17a8fa3424",
+    "public/images/blog/ace-combat-8/banner.jpeg": "c6586bfb5c5f2beffc479e823ade4f5f2194b2e24856fb24421f775082ac082e",
     "public/images/blog/decrease-coding-agent-illusion/banner.png": "3a0a38514095a4f7b58b5ee4de581eec2053a9baeeb20e7c703d30dfcee71665",
     "public/images/blog/decrease-coding-agent-illusion/context7-cli-install.png": "43fca08c83aba77ea77fe3b97fbcaef5ee37c7b6213c6c39891719cef50dda27",
     "public/images/blog/decrease-coding-agent-illusion/context7-mcp-resolve-library-id.png": "b30dfe12a49d9d113cb4677ba1692f9f4b9927977e23a3383013b05bf2122422",
