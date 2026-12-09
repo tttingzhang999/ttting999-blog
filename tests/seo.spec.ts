@@ -13,6 +13,20 @@ test('localized homepage exposes its own share URL and crawlable language links'
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `${origin}/ja`);
 });
 
+test.describe('crawler with an English browser language', () => {
+  test.use({ locale: 'en-US' });
+
+  test('root homepage stays on its own canonical URL', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.site-header')).toHaveAttribute('aria-busy', 'false');
+    await page.waitForLoadState('networkidle');
+    expect(new URL(page.url()).pathname).toBe('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', origin);
+    expect((await page.context().cookies()).map(cookie => cookie.name)).not.toContain('i18n_redirected');
+  });
+});
+
 test('article has consistent metadata after changing UI language', async ({ page }) => {
   await page.goto('/blog/uv-and-ruff');
  await expect(page.locator(".site-header")).toHaveAttribute("aria-busy", "false");
