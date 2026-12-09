@@ -50,7 +50,7 @@ export function planSync({ vault, repo, allowEmpty = false }) {
         inputs[asset.source] = hash(asset.bytes);
       }
       articles.push({
-        source: relative,
+        source: result.path,
         route: result.route,
         sourceHash: hash(raw),
         assets: refs,

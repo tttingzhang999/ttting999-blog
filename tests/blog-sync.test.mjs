@@ -257,6 +257,10 @@ test("folder notes publish at the parent path with their images; _assets is opti
   const text = p.desired["content/blog/post.md"].toString();
   assert.match(text, /image: \/images\/blog\/post\/banner.png/);
   assert.match(text, /\(\/images\/blog\/post\/diagram.png\)/);
+  assert.deepEqual(
+    p.manifest.articles.map((a) => a.source).sort(),
+    ["Leetcode Contest/weekly.md", "post.md"],
+  );
 });
 test("a folder note and a flat note with the same path collide", (t) => {
   const f = setup(t);
