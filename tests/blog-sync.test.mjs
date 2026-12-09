@@ -232,3 +232,35 @@ test("obsidian table-of-contents blocks are removed; other code blocks stay", (t
   assert.doesNotMatch(text, /table-of-contents/);
   assert.match(text, /---\n\n## Intro\n\n```python\nx = 1\n```/);
 });
+
+test("folder notes publish at the parent path with their images; _assets is optional", (t) => {
+  const f = setup(t);
+  fs.rmSync(path.join(f.vault, "_assets"), { recursive: true });
+  f.source(
+    "post/post.md",
+    article("![[post-diagram.png]]").replace("image: ''", "image: post-banner.png"),
+  );
+  f.write(path.join(f.vault, "03 Writing/blog/post/post-banner.png"), "banner");
+  f.write(path.join(f.vault, "03 Writing/blog/post/post-diagram.png"), "diagram");
+  f.source("Leetcode Contest/weekly/weekly.md", article());
+  const p = planSync(f);
+  assert.deepEqual(
+    p.articles.map((a) => a.route).sort(),
+    ["/blog/leetcode-contest/weekly", "/blog/post"],
+  );
+  assert.deepEqual(Object.keys(p.desired).sort(), [
+    "content/blog/Leetcode Contest/weekly.md",
+    "content/blog/post.md",
+    "public/images/blog/post/banner.png",
+    "public/images/blog/post/diagram.png",
+  ]);
+  const text = p.desired["content/blog/post.md"].toString();
+  assert.match(text, /image: \/images\/blog\/post\/banner.png/);
+  assert.match(text, /\(\/images\/blog\/post\/diagram.png\)/);
+});
+test("a folder note and a flat note with the same path collide", (t) => {
+  const f = setup(t);
+  f.source("post.md", article());
+  f.source("post/post.md", article());
+  assert.throws(() => planSync(f), /collision/i);
+});

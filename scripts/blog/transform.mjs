@@ -36,6 +36,14 @@ export function articleRoute(relative) {
     });
   return "/blog/" + parts.join("/").replace(/\/$/, "");
 }
+/** Publishes an Obsidian folder note `X/X.md` as `X.md`, so its images can sit beside it. */
+export function publishedPath(relative) {
+  const parts = relative.split("/");
+  const stem = parts.at(-1).replace(/\.md$/i, "");
+  return parts.length > 1 && parts.at(-2) === stem
+    ? parts.slice(0, -1).join("/") + ".md"
+    : relative;
+}
 export function transformArticle({ vault, relative, raw, assetFiles }) {
   const front = raw.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
   if (!front) throw new Error(`${relative}: missing frontmatter`);
@@ -71,7 +79,8 @@ export function transformArticle({ vault, relative, raw, assetFiles }) {
   )
     throw new Error(`${relative}: invalid language`);
   const body = raw.slice(front[0].length),
-    stem = relative.replace(/\.md$/i, ""),
+    published = publishedPath(relative),
+    stem = published.replace(/\.md$/i, ""),
     base = path.posix.basename(stem);
   const assets = {};
   function imageUrl(url) {
@@ -196,6 +205,7 @@ export function transformArticle({ vault, relative, raw, assetFiles }) {
   return {
     markdown: metadata + transformed,
     assets,
-    route: articleRoute(relative),
+    path: published,
+    route: articleRoute(published),
   };
 }

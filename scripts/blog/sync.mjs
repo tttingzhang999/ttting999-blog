@@ -12,7 +12,7 @@ export function planSync({ vault, repo, allowEmpty = false }) {
     throw new Error(
       "Empty blog collection; use --allow-empty only for intentional full withdrawal",
     );
-  const assetFiles = files(inside(vault, "_assets"));
+  const assetFiles = files(inside(vault, "_assets"), true);
   const previousBytes = readIfExists(inside(repo, manifestPath));
   const previous = previousBytes
     ? JSON.parse(previousBytes)
@@ -40,7 +40,7 @@ export function planSync({ vault, repo, allowEmpty = false }) {
         throw new Error(`Route collision: ${relative} -> ${result.route}`);
       if (result.route === "/blog/")
         throw new Error(`Route collision with blog index: ${relative}`);
-      desired["content/blog/" + relative] = Buffer.from(result.markdown);
+      desired["content/blog/" + result.path] = Buffer.from(result.markdown);
       const refs = Object.keys(result.assets).sort();
       for (const [target, asset] of Object.entries(result.assets)) {
         inside(repo, target);

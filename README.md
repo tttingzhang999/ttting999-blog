@@ -43,7 +43,8 @@ Skill 的「同步部落格」會串起 plan → sync → 測試／建置 → co
 
 支援 Markdown 圖片、reference 圖片、HTML img、Obsidian 圖片／寬度、wikilink
 轉文字與 callout。程式碼區塊不轉換；筆記全文嵌入會明確報錯。原圖留在 Vault，
-不強制重新命名。圖片需能在文章相對路徑或 `_assets/` 唯一定位。
+不強制重新命名。圖片需能在文章相對路徑或 `_assets/` 唯一定位；`_assets/` 可不存在。
+資料夾筆記 `post/post.md` 視同 `post.md` 發布，圖片可放在同一資料夾。
 
 網址沿用 Content 的大小寫／空白處理，額外保留中文字元；`Leetcode Contest/post.md`
 對應 `/blog/leetcode-contest/post`。改名預設舊網址 404，不猜測 redirect。
