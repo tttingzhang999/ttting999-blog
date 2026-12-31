@@ -14,6 +14,16 @@
       "assets": []
     },
     {
+      "source": "2026-baseball-analytics-contest.md",
+      "route": "/blog/2026-baseball-analytics-contest",
+      "sourceHash": "8212acc686a1e38e9bf523536adba448af715a614f0258cb592e01edebd54b2c",
+      "assets": [
+        "public/images/blog/2026-baseball-analytics-contest/banner.jpg",
+        "public/images/blog/2026-baseball-analytics-contest/presentation.jpg",
+        "public/images/blog/2026-baseball-analytics-contest/team.jpg"
+      ]
+    },
+    {
       "source": "20260304-troublemaker.md",
       "route": "/blog/20260304-troublemaker",
       "sourceHash": "d749084158f45ccd282f4a49c9da7a57388e1bd5340fbf472947ed31b4dc9322",
@@ -120,6 +130,7 @@
   "files": {
     "content/blog/2025-review.md": "98191b2a353da243673de3eccb7d0957b3ae56cb009fb514ea7abe15b1f05038",
     "content/blog/2025q3q4-career.md": "f20e8b0ef412de0e1bbd51f2903dfe9c4e07430a00621d26fa02fda73050f6fd",
+    "content/blog/2026-baseball-analytics-contest.md": "dd2fb7075a3e20963955bcae9b9fb2c217b95b0dc725286e3b21e36e51dd732c",
     "content/blog/20260304-troublemaker.md": "e35e0fd64052de4b551187ab44c27b01ea47333e04a8eb1b77a2bf94ca990436",
     "content/blog/20260801-goingclolud-speaking.md": "b045117d75710ddbab2177cfc3deb022f66ec557875ef0992e2d65d11c4f450a",
     "content/blog/2026q1-insights.md": "3fd8b5818e81e41dd9e7159838dd78b868f6af2b36fd53b770e7500d4486a765",
@@ -132,6 +143,9 @@
     "content/blog/python-gil-introduction.md": "c2be98e1f17a7ee53e90809e69291766692eff74d084baa04a39fba459c7077b",
     "content/blog/strands-agents-tool-executor.md": "8abea9c19826da829b74f4565386ef1593b1b09e6eccb63dc0827ff56d7c64ab",
     "content/blog/uv-and-ruff.md": "5a6adc0cb5664367570bfa70e5b0d4783db8617e9a59c1e8bcf7d25c5232bea9",
+    "public/images/blog/2026-baseball-analytics-contest/banner.jpg": "1383d245cc9575c615bee9bacc1c2d29fada236a1cbbbb6801e427d93470e2db",
+    "public/images/blog/2026-baseball-analytics-contest/presentation.jpg": "6dd9d501d3d2af3e2b8b9ea86a736ea3d144a3c80830009922c56739979aa12b",
+    "public/images/blog/2026-baseball-analytics-contest/team.jpg": "c9ada70de2b793325bfd547513ea0135a2ab5dea8c27e110657332f801addecb",
     "public/images/blog/20260304-troublemaker/banner.png": "771cf9fe31d64da44d15c16b12bf35e26a349aa2271e9550d9f85d17a8fa3424",
     "public/images/blog/ace-combat-8/banner.jpeg": "76977b7da0c68a0cd1689a8bd6927907f985bc789026bf81b7928e9bbae1e291",
     "public/images/blog/decrease-coding-agent-illusion/banner.png": "3a0a38514095a4f7b58b5ee4de581eec2053a9baeeb20e7c703d30dfcee71665",
